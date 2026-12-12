@@ -100,10 +100,10 @@ const oidSince = (now: Date) =>
 const createdAt = { $toDate: '$_id' }
 
 async function mongo<T>(uri: string, run: (c: any) => Promise<T>) {
-  const connection = await (createConnection(uri, {
+  const connection = await createConnection(uri, {
     serverSelectionTimeoutMS: 10000,
     connectTimeoutMS: 10000,
-  } as any) as any).asPromise()
+  }).asPromise()
   try {
     return await run((name: string, pipeline: any[]) =>
       connection

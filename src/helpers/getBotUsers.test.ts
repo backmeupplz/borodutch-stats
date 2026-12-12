@@ -310,14 +310,16 @@ describe('getBotReachability', function () {
 
     // Mongo mock
     const mockFind = jest.fn().mockReturnValue({
-      count: jest.fn().mockResolvedValue(2),
       toArray: jest.fn().mockResolvedValue([
         { id: 123456789 },
         { id: -1001234567890 },
       ]),
     })
     mockCreateConnection({
-      collection: jest.fn().mockReturnValue({ find: mockFind }),
+      collection: jest.fn().mockReturnValue({
+        find: mockFind,
+        estimatedDocumentCount: jest.fn().mockResolvedValue(2),
+      }),
       close: jest.fn().mockResolvedValue(undefined),
     })
 
@@ -374,11 +376,13 @@ describe('getBotReachability', function () {
     fs.existsSync.mockReturnValue(true)
 
     const mockFind = jest.fn().mockReturnValue({
-      count: jest.fn().mockResolvedValue(1),
       toArray: jest.fn().mockResolvedValue([{ id: 123456789 }]),
     })
     mockCreateConnection({
-      collection: jest.fn().mockReturnValue({ find: mockFind }),
+      collection: jest.fn().mockReturnValue({
+        find: mockFind,
+        estimatedDocumentCount: jest.fn().mockResolvedValue(1),
+      }),
       close: jest.fn().mockResolvedValue(undefined),
     })
 
@@ -414,11 +418,13 @@ describe('getBotReachability', function () {
     fs.existsSync.mockReturnValue(false)
 
     const mockFind = jest.fn().mockReturnValue({
-      count: jest.fn().mockResolvedValue(1),
       toArray: jest.fn().mockResolvedValue([{ id: -1009999999999 }]),
     })
     mockCreateConnection({
-      collection: jest.fn().mockReturnValue({ find: mockFind }),
+      collection: jest.fn().mockReturnValue({
+        find: mockFind,
+        estimatedDocumentCount: jest.fn().mockResolvedValue(1),
+      }),
       close: jest.fn().mockResolvedValue(undefined),
     })
 
@@ -456,11 +462,13 @@ describe('getBotReachability', function () {
     }
 
     const mockFind = jest.fn().mockReturnValue({
-      count: jest.fn().mockResolvedValue(chats.length),
       toArray: jest.fn().mockResolvedValue(chats),
     })
     mockCreateConnection({
-      collection: jest.fn().mockReturnValue({ find: mockFind }),
+      collection: jest.fn().mockReturnValue({
+        find: mockFind,
+        estimatedDocumentCount: jest.fn().mockResolvedValue(chats.length),
+      }),
       close: jest.fn().mockResolvedValue(undefined),
     })
 
@@ -524,11 +532,13 @@ describe('getBotReachabilityForSpeller', function () {
       { channels: [-1005555555555, -1006666666666] },
     ]
     const mockFind = jest.fn().mockReturnValue({
-      count: jest.fn().mockResolvedValue(3),
       toArray: jest.fn().mockResolvedValue(users),
     })
     mockCreateConnection({
-      collection: jest.fn().mockReturnValue({ find: mockFind }),
+      collection: jest.fn().mockReturnValue({
+        find: mockFind,
+        estimatedDocumentCount: jest.fn().mockResolvedValue(3),
+      }),
       close: jest.fn().mockResolvedValue(undefined),
     })
 
@@ -587,14 +597,16 @@ describe('getBotUsers (legacy API preservation)', function () {
     fs.existsSync.mockReturnValue(true)
 
     const mockFind = jest.fn().mockReturnValue({
-      count: jest.fn().mockResolvedValue(2),
       toArray: jest.fn().mockResolvedValue([
         { id: 111111111 },
         { id: -1007777777777 },
       ]),
     })
     mockCreateConnection({
-      collection: jest.fn().mockReturnValue({ find: mockFind }),
+      collection: jest.fn().mockReturnValue({
+        find: mockFind,
+        estimatedDocumentCount: jest.fn().mockResolvedValue(2),
+      }),
       close: jest.fn().mockResolvedValue(undefined),
     })
 

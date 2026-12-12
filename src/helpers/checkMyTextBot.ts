@@ -12,7 +12,7 @@ export async function getCheckMyTextBot() {
   const userDaily = (
     await User.aggregate(dailyCreatedConfig()).toArray()
   ).reverse()
-  const userCount = await User.find().count()
+  const userCount = await User.estimatedDocumentCount()
   await connection.close()
   return {
     userDaily: fixAggregation(

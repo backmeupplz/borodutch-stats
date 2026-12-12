@@ -9,9 +9,9 @@ export async function getRandym() {
   const Raffle = connection.collection('raffles')
   const Chat = connection.collection('chats')
   const chatDaily = await Chat.aggregate(dailyCreatedConfig()).toArray()
-  const chatCount = await Chat.find().count()
+  const chatCount = await Chat.estimatedDocumentCount()
   const raffleDaily = await Raffle.aggregate(dailyCreatedConfig()).toArray()
-  const raffleCount = await Raffle.find().count()
+  const raffleCount = await Raffle.estimatedDocumentCount()
   await connection.close()
   return {
     chatDaily: fixAggregation(

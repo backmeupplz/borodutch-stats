@@ -56,15 +56,14 @@ jest.mock('mongoose', () => {
                   return cursorFor([{ chatId: '-100777' }])
                 }
                 if (name === 'users') {
-                  const cursor = cursorFor([
+                  return cursorFor([
                     { channels: ['-100789', '-100789'] },
                     { channels: [] },
                   ])
-                  cursor.count = jest.fn().mockResolvedValue(2)
-                  return cursor
                 }
                 return cursorFor([])
               }),
+              estimatedDocumentCount: jest.fn().mockResolvedValue(2),
             }
           }),
           close: jest.fn().mockResolvedValue(undefined),

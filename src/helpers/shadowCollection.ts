@@ -44,13 +44,12 @@ function requiredEnv(name: string): string {
 }
 
 async function collectionCount(uri: string, collectionName: string) {
-  const connection = await (createConnection(uri, {
-    useNewUrlParser: true,
+  const connection = await createConnection(uri, {
     serverSelectionTimeoutMS: 10000,
     connectTimeoutMS: 10000,
-  } as any) as any).asPromise()
+  }).asPromise()
   try {
-    return await connection.collection(collectionName).find().count()
+    return await connection.collection(collectionName).estimatedDocumentCount()
   } finally {
     await connection.close()
   }

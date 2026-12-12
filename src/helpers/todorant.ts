@@ -65,10 +65,10 @@ export async function getTodorant(previousCampaignDaily?: CampaignDay[]) {
 
   const User = connection.collection('users')
   const userDaily = await User.aggregate(dailyCreatedConfig()).toArray()
-  const userCount = await User.find().count()
+  const userCount = await User.estimatedDocumentCount()
   const Todo = connection.collection('todos')
   const todoDaily = await Todo.aggregate(dailyCreatedConfig()).toArray()
-  const todoCount = await Todo.find().count()
+  const todoCount = await Todo.estimatedDocumentCount()
   const now = new Date()
   let campaigns: CampaignDay[]
   try {

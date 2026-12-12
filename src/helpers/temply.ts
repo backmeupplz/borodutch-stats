@@ -11,7 +11,7 @@ export async function getTemply() {
   const userDaily = (await User.aggregate(dailyCreatedConfig()).toArray())
     .filter((a) => a._id !== null)
     .reverse()
-  const userCount = await User.find().count()
+  const userCount = await User.estimatedDocumentCount()
   const tCount = (await User.aggregate(templatesCount).toArray())[0].templates
   await connection.close()
   return {

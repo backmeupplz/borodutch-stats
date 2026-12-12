@@ -291,7 +291,7 @@ export async function getBotReachability(
 
   const connection = await createConnection(mongo).asPromise()
   const Chat = connection.collection(chatCollectionName)
-  const chatCount = await Chat.find().count()
+  const chatCount = await Chat.estimatedDocumentCount()
   console.log('+ got ' + chatCount + ' chats for ' + name + ', loading cache...')
 
   const cache = loadCache(name)
@@ -500,7 +500,7 @@ export async function getBotReachabilityForSpeller(
 
   const connection = await createConnection(mongo).asPromise()
   const User = connection.collection('users')
-  const userCount = await User.find().count()
+  const userCount = await User.estimatedDocumentCount()
   const users = await User.find().toArray()
   const channels: number[] = users.reduce(function (
     p: number[],

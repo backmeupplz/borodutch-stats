@@ -8,13 +8,13 @@ export async function getBanofbot() {
 
   const User = connection.collection('users')
   const userDaily = await User.aggregate(dailyCreatedConfig()).toArray()
-  const userCount = await User.find().count()
+  const userCount = await User.estimatedDocumentCount()
   const Chat = connection.collection('chats')
   const chatDaily = await Chat.aggregate(dailyCreatedConfig()).toArray()
-  const chatCount = await Chat.find().count()
+  const chatCount = await Chat.estimatedDocumentCount()
   const Request = connection.collection('requests')
   const requestDaily = await Request.aggregate(dailyCreatedConfig()).toArray()
-  const requestCount = await Request.find().count()
+  const requestCount = await Request.estimatedDocumentCount()
   await connection.close()
   return {
     userDaily: fixAggregation(

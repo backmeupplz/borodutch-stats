@@ -154,10 +154,10 @@ export function buildDays(rows: any[], now: Date): Day[] {
 }
 
 async function aggregate(uri: string, collection: string, pipeline: any[]) {
-  const connection = await (createConnection(uri, {
+  const connection = await createConnection(uri, {
     serverSelectionTimeoutMS: 10000,
     connectTimeoutMS: 10000,
-  } as any) as any).asPromise()
+  }).asPromise()
   try {
     return await connection
       .collection(collection)

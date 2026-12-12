@@ -286,9 +286,7 @@ export async function getBotUsersOptimized(
   options: Partial<OptimizedOptions> = {}
 ): Promise<BotUsersMetrics> {
   const opts = Object.assign({}, DEFAULT_OPTIONS, options)
-  const connection = await (createConnection(mongo, {
-    useNewUrlParser: true,
-  } as any) as any).asPromise()
+  const connection = await createConnection(mongo).asPromise()
   const sources: ChatIdSource[] = [
     { collectionName: chatCollectionName, fieldNames: [idFieldName] },
   ].concat(opts.additionalChatSources || [])
@@ -316,13 +314,11 @@ export async function getBotUsersForSpellerOptimized(
   options: Partial<OptimizedOptions> = {}
 ): Promise<BotUsersMetrics> {
   const opts = Object.assign({}, DEFAULT_OPTIONS, options)
-  const connection = await (createConnection(mongo, {
-    useNewUrlParser: true,
-  } as any) as any).asPromise()
+  const connection = await createConnection(mongo).asPromise()
 
   try {
     const User = connection.collection('users')
-    const userCount = await User.find().count()
+    const userCount = await User.estimatedDocumentCount()
     const ids = new Set<number>()
     const cursor = User.find({}, { projection: { channels: 1, _id: 0 } })
     while (await cursor.hasNext()) {

@@ -6,10 +6,10 @@ jest.mock('mongoose', () => ({
     asPromise: async () => ({
       collection: (name) => ({
         aggregate: () => ({ toArray: async () => [] }),
+        estimatedDocumentCount: async () => 0,
         find: (filter, options) => {
           mockQueries.push({ name, filter, options })
           return {
-            count: async () => 0,
             toArray: async () => {
               if (name !== 'campaignsignups') return []
               if (mockCampaignsFail) throw new Error('not authorized on todorant')
