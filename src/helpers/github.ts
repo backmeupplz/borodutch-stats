@@ -28,6 +28,8 @@ export const projectRepos: { [code: string]: string[] } = {
   plainapk: ['backmeupplz/plainapk'],
   plainscreener: ['backmeupplz/plainscreener'],
   homestill: ['backmeupplz/homestill'],
+  plaintext: ['backmeupplz/plaintext'],
+  raincity: ['backmeupplz/raincity'],
 }
 
 // Registry packages, counted as the project's downloads too
