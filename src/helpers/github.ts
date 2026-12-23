@@ -34,6 +34,7 @@ export const projectRepos: { [code: string]: string[] } = {
   lanternlog: ['backmeupplz/lanternlog'],
   horae: ['backmeupplz/project-horae'],
   life: ['backmeupplz/life-borodutch'],
+  yawn: ['backmeupplz/yawn'],
 }
 
 // Registry packages, counted as the project's downloads too
